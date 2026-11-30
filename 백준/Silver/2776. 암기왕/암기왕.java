@@ -1,9 +1,11 @@
 import java.io.*;
 import java.util.*;
 
-public class Main {
+class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringBuilder sb = new StringBuilder();
+        
         int T = Integer.parseInt(br.readLine());
         
         for(int tc = 1; tc <= T; tc++) {
@@ -11,21 +13,24 @@ public class Main {
             StringTokenizer st = new StringTokenizer(br.readLine());
             
             Set<Integer> set = new HashSet<>();
+            
             for(int i = 0; i < N; i++) {
-                int num = Integer.parseInt(st.nextToken());
-                set.add(num);
+                set.add(Integer.parseInt(st.nextToken()));
             }
             
             int M = Integer.parseInt(br.readLine());
             st = new StringTokenizer(br.readLine());
             
-            StringBuilder sb = new StringBuilder();
             for(int i = 0; i < M; i++) {
                 int num = Integer.parseInt(st.nextToken());
-                sb.append(set.contains(num)? "1\n": "0\n");
+                if(set.contains(num)) {
+                    sb.append('1').append('\n');
+                } else {
+                    sb.append('0').append('\n');
+                }
             }
-            String str = sb.toString().trim();
-            System.out.println(str);
+            
         }
+        System.out.print(sb);
     }
 }
